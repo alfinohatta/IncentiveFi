@@ -20,9 +20,9 @@ const partners = [
 ];
 
 const lanePartners = [
-    [...partners.slice(0, 8), ...partners.slice(0, 8)],
-    [...partners.slice(8, 16), ...partners.slice(8, 16)],
-    [...partners.slice(4, 12), ...partners.slice(4, 12)],
+    [...partners.slice(0, 8)],
+    [...partners.slice(8, 16)],
+    [...partners.slice(4, 12)],
 ]
 
 export default function Partners() {
@@ -50,11 +50,7 @@ export default function Partners() {
                 {lane.map((partner, index) => (
                     <PartnerLogo key={`${partner.name}-1-${index}`} name={partner.name} />
                 ))}
-              </div>
-              <div
-                className={`flex items-center shrink-0 ${laneIndex % 2 === 0 ? 'animate-highway-lane-normal' : 'animate-highway-lane-reverse'}`}
-                style={{ animationDuration: `${25 + laneIndex * 15}s` }}
-              >
+                {/* Duplicate for infinite loop */}
                 {lane.map((partner, index) => (
                     <PartnerLogo key={`${partner.name}-2-${index}`} name={partner.name} />
                 ))}
