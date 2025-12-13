@@ -12,10 +12,10 @@ export default function Contact() {
       <div className="container">
         <div className="text-center mb-12">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                Let's Connect
+                Engage With Our Core Team
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                Whether you're a protocol founder exploring liquidity options, a trader with feedback, or a developer curious about our stack, our team is ready to chat.
+                Whether you're a protocol founder architecting a token economy, a sophisticated trader with feature requests, or a security researcher, our team is accessible and ready to engage.
             </p>
         </div>
         <div className="grid gap-12 md:grid-cols-2">
@@ -25,8 +25,8 @@ export default function Contact() {
                     <Mail className="h-6 w-6" />
                 </div>
                 <div>
-                    <h3 className="text-xl font-semibold">Partnerships & Integrations</h3>
-                    <p className="text-muted-foreground">For protocols, DAOs, and VCs looking to integrate or build on top of our infrastructure.</p>
+                    <h3 className="text-xl font-semibold">Protocol & Strategic Partnerships</h3>
+                    <p className="text-muted-foreground">For DAOs, venture funds, and protocols seeking to integrate our claim tokenization standard or provide liquidity solutions for their ecosystem.</p>
                     <a href="mailto:partners@incentivefi.com" className="text-primary hover:underline">partners@incentivefi.com</a>
                 </div>
             </div>
@@ -35,9 +35,9 @@ export default function Contact() {
                     <Phone className="h-6 w-6" />
                 </div>
                 <div>
-                    <h3 className="text-xl font-semibold">General & Community Support</h3>
-                    <p className="text-muted-foreground">For general inquiries and community support, join our Discord server.</p>
-                    <a href="#" className="text-primary hover:underline">Join our Discord</a>
+                    <h3 className="text-xl font-semibold">Community & Technical Support</h3>
+                    <p className="text-muted-foreground">For technical questions, trading support, and to join the ongoing conversation about on-chain liquidity, our Discord is the primary hub.</p>
+                    <a href="#" className="text-primary hover:underline">Join our Discord Server</a>
                 </div>
             </div>
             <div className="flex items-start gap-4">
@@ -45,31 +45,31 @@ export default function Contact() {
                     <MapPin className="h-6 w-6" />
                 </div>
                 <div>
-                    <h3 className="text-xl font-semibold">Headquarters</h3>
-                    <p className="text-muted-foreground">123 Innovation Drive, Crypto Valley, 89701, Distributed</p>
+                    <h3 className="text-xl font-semibold">Global Headquarters</h3>
+                    <p className="text-muted-foreground">123 Innovation Drive, Crypto Valley, 89701, Distributed Network</p>
                 </div>
             </div>
           </div>
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle>Send a Direct Message</CardTitle>
-              <CardDescription>Your message will be routed to the appropriate team member.</CardDescription>
+              <CardTitle>Send a Secure Message</CardTitle>
+              <CardDescription>Your inquiry will be routed directly to the relevant core contributor. We appreciate detailed and specific queries.</CardDescription>
             </CardHeader>
             <CardContent>
               <form className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="name">Your Name or Pseudonym</Label>
-                  <Input id="name" placeholder="e.g. Jane Doe or 0xdegen.eth" />
+                  <Label htmlFor="name">Your Name or ENS</Label>
+                  <Input id="name" placeholder="e.g. Satoshi Nakamoto or satoshi.eth" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email">Your Email or Telegram</Label>
-                  <Input id="email" type="email" placeholder="jane@example.com or @janedoe" />
+                  <Label htmlFor="email">Your Email or Telegram Handle</Label>
+                  <Input id="email" type="email" placeholder="satoshi@gmx.com or @satoshi" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="message">Your Message</Label>
-                  <Textarea id="message" placeholder="I'd like to learn more about how your smart contracts handle claim disputes..." rows={5} />
+                  <Textarea id="message" placeholder="I have a proposal regarding the integration of your claims market with our protocol's ve-tokenomics..." rows={5} />
                 </div>
-                <Button type="submit" className="w-full">Submit Inquiry</Button>
+                <Button type="submit" className="w-full">Submit Securely</Button>
               </form>
             </CardContent>
           </Card>

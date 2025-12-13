@@ -5,12 +5,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowRightLeft } from "lucide-react";
 
 const claims = [
-  { id: 1, title: "Unvested Series A Equity (18-mo cliff)", platform: "ACME DeFi", value: "2,500 USDC", imageId: "marketplace-1", type: "staking" },
-  { id: 2, title: "Blast Gold Distribution (Dev Allocation)", platform: "Blast", value: "Est. 1,200 USDC", imageId: "marketplace-2", type: "airdrops" },
-  { id: 3, title: "Pendle PT-eETH Position (Dec 2024)", platform: "Pendle", value: "5,500 USDC", imageId: "marketplace-3", type: "lp" },
-  { id: 4, title: "EigenLayer Points (Pre-TGE)", platform: "EigenLayer", value: "Est. 950 USDC", imageId: "marketplace-4", type: "staking" },
-  { id: 5, title: "Hyperlane Airdrop Allocation (Top 1%)", platform: "Hyperlane", value: "Est. 3,500 USDC", imageId: "marketplace-5", type: "airdrops" },
-  { id: 6, title: "Ethena USDe LP with 2x Shards", platform: "Ethena", value: "8,200 USDC", imageId: "marketplace-6", type: "lp" },
+  { id: 1, title: "LayerZero Pre-TGE Allocation (Top 0.1%)", platform: "LayerZero", value: "Est. 8,500 USDC", imageId: "marketplace-1", type: "airdrops" },
+  { id: 2, title: "EigenLayer Restaked Points (2M+ Points)", platform: "EigenLayer", value: "Est. 15,200 USDC", imageId: "marketplace-2", type: "staking" },
+  { id: 3, title: "Pendle PT-weETH Position (Mat. Dec 2024)", platform: "Pendle Finance", value: "12,500 USDC", imageId: "marketplace-3", type: "lp" },
+  { id: 4, title: "VC Seed Tokens (12-mo Linear Vest)", platform: "NewChain Protocol", value: "35,000 USDC", imageId: "marketplace-4", type: "staking" },
+  { id: 5, title: "Hyperlane Airdrop Allocation (Validator)", platform: "Hyperlane", value: "Est. 7,800 USDC", imageId: "marketplace-5", type: "airdrops" },
+  { id: 6, a: "Ethena 20x Sharded USDe LP", platform: "Ethena Labs", value: "28,200 USDC", imageId: "marketplace-6", type: "lp" },
 ]
 
 export default function Marketplace() {
@@ -19,45 +19,45 @@ export default function Marketplace() {
       <div className="container">
         <div className="text-center mb-12">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                Live Claims Marketplace
+                The On-Chain Claims Order Book
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                Explore active listings for tokenized DeFi claims. Secure immediate liquidity for your future assets or acquire promising positions at a market-driven discount.
+                Browse live, executable orders for tokenized claims. Acquire alpha at a discount or unlock immediate liquidity from your future assets. The market sets the price.
             </p>
         </div>
         <Tabs defaultValue="all" className="w-full">
           <TabsList className="grid w-full max-w-md mx-auto grid-cols-4 mb-8">
-            <TabsTrigger value="all">All Claims</TabsTrigger>
+            <TabsTrigger value="all">All Markets</TabsTrigger>
             <TabsTrigger value="staking">Vesting & Points</TabsTrigger>
             <TabsTrigger value="airdrops">Airdrops</TabsTrigger>
-            <TabsTrigger value="lp">LP Positions</TabsTrigger>
+            <TabsTrigger value="lp">Yield Positions</TabsTrigger>
           </TabsList>
           
           <TabsContent value="all">
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {claims.map((claim) => (
-                <ClaimCard key={claim.id} {...claim} />
+                <ClaimCard key={claim.id} {...claim} title={claim.title || ''} />
               ))}
             </div>
           </TabsContent>
           <TabsContent value="staking">
              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {claims.filter(c => c.type === 'staking').map((claim) => (
-                <ClaimCard key={claim.id} {...claim} />
+                <ClaimCard key={claim.id} {...claim} title={claim.title || ''} />
               ))}
             </div>
           </TabsContent>
           <TabsContent value="airdrops">
              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {claims.filter(c => c.type === 'airdrops').map((claim) => (
-                <ClaimCard key={claim.id} {...claim} />
+                <ClaimCard key={claim.id} {...claim} title={claim.title || ''} />
               ))}
             </div>
           </TabsContent>
           <TabsContent value="lp">
              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {claims.filter(c => c.type === 'lp').map((claim) => (
-                <ClaimCard key={claim.id} {...claim} />
+                <ClaimCard key={claim.id} {...claim} title={claim.title || ''} />
               ))}
             </div>
           </TabsContent>
@@ -70,16 +70,16 @@ export default function Marketplace() {
 function ClaimCard({ title, platform, value }: { title: string; platform: string; value: string; }) {
   return (
     <Card className="overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl flex flex-col">
-      <div className="h-48 w-full object-cover bg-muted flex items-center justify-center">
-        <div className="text-muted-foreground"></div>
-      </div>
+       <div className="h-48 w-full bg-muted flex items-center justify-center">
+            <div className="text-muted-foreground"></div>
+        </div>
       <CardHeader>
         <CardTitle className="text-lg">{title}</CardTitle>
-        <CardDescription>Platform: {platform}</CardDescription>
+        <CardDescription>Underlying Protocol: {platform}</CardDescription>
       </CardHeader>
       <CardContent className="flex-grow">
         <div className="flex justify-between items-center">
-          <span className="text-sm text-muted-foreground">Current Market Value</span>
+          <span className="text-sm text-muted-foreground">Notional Value</span>
           <span className="font-bold text-lg">{value}</span>
         </div>
       </CardContent>

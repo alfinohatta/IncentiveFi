@@ -5,20 +5,20 @@ import { ArrowRightLeft, CandlestickChart, ShieldCheck } from "lucide-react";
 const services = [
     {
         icon: <ArrowRightLeft className="w-8 h-8 text-primary" />,
-        title: "Claim Tokenization",
-        description: "Convert any verifiable on-chain claim—vesting schedules, SAFTs, or airdrop allocations—into a tradable NFT. Our factory contract makes minting seamless and gas-efficient.",
+        title: "Claim Tokenization Engine",
+        description: "Our permissionless factory contract wraps any verifiable on-chain claim—vesting schedules, airdrop allocations, or protocol points—into a composable, tradable NFT (ERC-721 or ERC-1155).",
         imageId: "service-1"
     },
     {
         icon: <CandlestickChart className="w-8 h-8 text-primary" />,
-        title: "Peer-to-Peer Marketplace",
-        description: "Engage in open and transparent price discovery. Our order book-style marketplace allows for limit orders, auctions, and direct offers, giving you full control over your trading strategy.",
+        title: "Peer-to-Peer Order Books",
+        description: "Engage in transparent price discovery. Our on-chain central limit order book (CLOB) supports limit orders, auctions, and direct offers, giving you granular control over your trading strategy.",
         imageId: "service-2"
     },
     {
         icon: <ShieldCheck className="w-8 h-8 text-primary" />,
-        title: "Smart Contract Settlement",
-        description: "Trade with confidence. All transactions are managed by fully audited, non-custodial smart contracts that ensure atomic settlement upon claim maturity or at a negotiated buyout price.",
+        title: "Trustless Atomic Settlement",
+        description: "Execute trades with cryptographic certainty. All transactions are governed by fully audited, non-custodial smart contracts that guarantee atomic, peer-to-peer settlement.",
         imageId: "service-3"
     }
 ]
@@ -29,17 +29,17 @@ export default function Services() {
         <div className="container">
             <div className="text-center mb-12">
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                    A Full-Stack Solution for Claim Trading
+                    The End-to-End Protocol for Claim Trading
                 </h2>
                 <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                    We provide the end-to-end infrastructure needed to bring liquidity to previously illiquid on-chain assets.
+                    We provide the complete, vertically-integrated infrastructure required to transform illiquid, future-dated on-chain assets into liquid, present-day markets.
                 </p>
             </div>
             <div className="grid gap-8 md:grid-cols-3">
                 {services.map(service => {
                     return (
                         <Card key={service.title} className="text-center shadow-lg transition-shadow hover:shadow-xl">
-                            <div className="relative h-40 w-full overflow-hidden rounded-t-lg bg-muted flex items-center justify-center">
+                             <div className="relative h-40 w-full overflow-hidden rounded-t-lg bg-muted flex items-center justify-center">
                                 <div className="text-muted-foreground"></div>
                             </div>
                             <CardHeader className="items-center">

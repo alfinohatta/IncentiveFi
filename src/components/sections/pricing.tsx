@@ -6,27 +6,28 @@ import Link from "next/link";
 
 const pricingTiers = [
     {
-        name: "Retail Trader",
-        price: "0.5%",
-        priceSuffix: " per trade",
-        description: "For individuals seeking to optimize their DeFi portfolio and unlock liquidity.",
-        features: ["Access to all public markets", "Unlimited browsing and bidding", "Standard Discord & email support", "Portfolio tracking and analytics"],
-        cta: "Start Trading"
+        name: "Retail Speculator",
+        price: "0.30%",
+        priceSuffix: " Taker / 0.15% Maker",
+        description: "For individuals seeking to hedge, speculate, or unlock liquidity from their on-chain assets.",
+        features: ["Access to all public claim markets", "Gas-efficient order placement and cancellation", "Standard Discord & community support", "Basic portfolio and PnL tracking"],
+        cta: "Enter Marketplace"
     },
     {
-        name: "Power User",
-        price: "0.2%",
-        priceSuffix: " per trade",
-        description: "For active traders, airdrop hunters, and market makers.",
-        features: ["Substantially reduced trading fees", "Full API access for automated strategies", "Priority support with <1hr response", "Advanced on-chain analytics and export"],
-        cta: "Unlock Pro Features",
+        name: "Pro Trader",
+        price: "0.10%",
+        priceSuffix: " Taker / 0.00% Maker",
+        description: "For high-frequency traders, airdrop farmers, and market makers who demand performance.",
+        features: ["Substantially reduced, volume-tiered fees", "Full REST and WebSocket API access", "Priority support with dedicated channel", "Advanced on-chain analytics & data export"],
+        cta: "Access Pro Tier",
         isFeatured: true
     },
     {
         name: "Institution & Protocol",
-        price: "Custom",
-        description: "For funds, protocols, and large-scale treasury management.",
-        features: ["All Pro features included", "Bespoke integration & smart contract support", "Dedicated account and technical manager", "Access to OTC desk for block trades"],
+        price: "Bespoke",
+        priceSuffix: " & Rebates",
+        description: "For funds, DAOs, and protocols requiring tailored liquidity and treasury solutions.",
+        features: ["All Pro features included", "Custom smart contract integrations", "Dedicated technical account manager", "Access to RFQ/OTC desk for block trades"],
         cta: "Contact Institutional Sales"
     }
 ]
@@ -37,10 +38,10 @@ export default function Pricing() {
         <div className="container">
             <div className="text-center mb-12">
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                    Transparent and Simple Pricing
+                    Radically Transparent & Aligned Pricing
                 </h2>
                 <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                    Our fee structure is designed to be fair, straightforward, and aligned with your success. No hidden costs, no subscription fees. Only pay when you trade.
+                    Our revenue model is built on shared success. We charge zero listing fees, zero cancellation fees, and zero platform subscriptions. Our incentives are directly aligned with yours: we only succeed when you successfully trade.
                 </p>
             </div>
             <div className="grid gap-8 sm:grid-cols-1 md:grid-cols-3">
@@ -51,14 +52,14 @@ export default function Pricing() {
                             <CardDescription>{tier.description}</CardDescription>
                             <div>
                                 <span className="text-4xl font-bold">{tier.price}</span>
-                                {tier.priceSuffix && <span className="text-muted-foreground">{tier.priceSuffix}</span>}
+                                {tier.priceSuffix && <p className="text-muted-foreground text-sm">{tier.priceSuffix}</p>}
                             </div>
                         </CardHeader>
                         <CardContent className="flex-grow">
                             <ul className="space-y-3">
                                 {tier.features.map(feature => (
-                                    <li key={feature} className="flex items-center">
-                                        <Check className="h-5 w-5 text-primary mr-2" />
+                                    <li key={feature} className="flex items-start">
+                                        <Check className="h-5 w-5 text-primary mr-2 mt-1 shrink-0" />
                                         <span>{feature}</span>
                                     </li>
                                 ))}

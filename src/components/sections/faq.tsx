@@ -3,28 +3,28 @@ import Section from "@/components/ui/section";
 
 const faqs = [
     {
-        question: "What exactly is a 'DeFi claim' and how is it tokenized?",
-        answer: "A DeFi claim is a verifiable right to a future asset or cash flow on the blockchain. Examples include unvested tokens, points from pre-TGE protocols, or locked LP positions. Our platform wraps these claims in a standardized ERC-721 or ERC-1155 token, embedding the claim's metadata and settlement conditions directly into the NFT."
+        question: "What specific on-chain data constitutes a 'DeFi claim' on your platform?",
+        answer: "A DeFi claim represents a cryptographically verifiable, future-dated right to a digital asset. This can be anything from unvested employee tokens governed by a smart contract (e.g., a Sablier stream), staked assets earning points in a pre-TGE protocol (like EigenLayer), or even the principal token from a yield-stripping protocol like Pendle. We wrap these claims as standardized, composable NFTs (ERC-721 or ERC-1155), embedding the claim's specific parameters, maturity dates, and settlement logic directly into the token's metadata."
     },
     {
-        question: "How is the price of a claim determined on IncentiveFi?",
-        answer: "Prices are set by the free market via our peer-to-peer order book. Sellers list their claims with an ask price, while buyers can place bids. The market price typically reflects a time-value discount on the claim's expected future value, incorporating factors like vesting duration, perceived protocol risk, and overall market sentiment. Our analytics provide data to help inform this process."
+        question: "How does price discovery work beyond a simple order book?",
+        answer: "While our core is a peer-to-peer central limit order book (CLOB), we're not just a matching engine. Prices are a function of time-value discount, implied volatility of the underlying asset, and protocol-specific risks (e.g., smart contract risk, oracle risk). We provide proprietary on-chain analytics to help traders model these factors. For larger, less liquid claims, we also support request-for-quote (RFQ) systems and sealed-bid English auctions to facilitate price discovery."
     },
     {
-        question: "What are the primary risks when trading DeFi claims?",
-        answer: "For buyers, the main risk is that the underlying protocol or asset fails to deliver, making the claim worthless (e.g., a failed airdrop). For sellers, the risk is selling a claim that becomes significantly more valuable than the sale price (opportunity cost). IncentiveFi mitigates transactional risk with secure smart contracts, but underlying market and protocol risks always exist."
+        question: "What are the specific counterparty and smart contract risks involved?",
+        answer: "When you buy a claim, your primary risk is protocol failure—the underlying project fails to deliver on its promise (e.g., an airdrop is cancelled or a token goes to zero). For sellers, it's opportunity cost. Our role is to eliminate transactional risk. All trades are settled atomically via our audited, non-custodial smart contracts. We utilize formal verification methods and partner with top-tier security firms to ensure the integrity of our settlement layer."
     },
     {
-        question: "How does IncentiveFi ensure the claims are legitimate?",
-        answer: "We are building a verification system that integrates with protocol-native attestation services and on-chain data sources. For a claim to be marked as 'Verified,' the seller must prove ownership via a connected wallet that holds the original position (e.g., staked tokens, original SAFT address). Unverified claims can still be traded but carry higher risk."
+        question: "How does IncentiveFi verify the authenticity and ownership of a listed claim?",
+        answer: "We are developing a multi-layered verification engine. 'Protocol-Verified' claims are those where we have a direct integration with the source protocol, allowing us to attest to the claim's existence on-chain. 'Owner-Verified' claims require the seller to sign a message from the wallet that holds the underlying asset or vesting contract. Unverified claims can be traded at the user's own risk, but are clearly labeled and carry a higher perceived risk profile."
     },
     {
-        question: "What are the platform fees?",
-        answer: "We charge a transparent, tiered fee on the total volume of each successfully executed trade. We do not charge for listing claims, placing bids, or browsing the marketplace. This aligns our revenue model directly with the success and activity of our users. See our Pricing section for detailed fee tiers."
+        question: "Can you provide a detailed breakdown of the fee structure?",
+        answer: "Our fees are purely success-based, charged as a percentage of the total trade value upon execution. We do not charge for listing, cancelling orders, or placing bids. The fee is structured on a volume-based tier system, rewarding our most active users with lower rates. For institutional clients and block trades, we offer bespoke fee arrangements and access to an over-the-counter (OTC) trading desk. See our Pricing section for the specific fee tiers."
     },
      {
-        question: "Which blockchains and wallets are supported?",
-        answer: "We are launching with initial support for Ethereum mainnet, Arbitrum, and Blast, with plans to rapidly expand to other EVM chains like Base and Optimism. You can connect and trade using any wallet supported by WalletConnect, including MetaMask, Rabby, and Rainbow."
+        question: "Which blockchains are you deploying on and what's your cross-chain strategy?",
+        answer: "Our initial deployment is on Ethereum mainnet and key Layer 2s like Arbitrum and Blast, where DeFi activity is highest. Our architecture is chain-agnostic, and we plan a rapid expansion to other EVM-compatible chains like Base and Optimism. Our long-term vision includes leveraging cross-chain messaging protocols (like CCIP or Hyperlane) to enable the trading of claims across disparate blockchain ecosystems from a single interface."
     }
 ]
 
@@ -34,10 +34,10 @@ export default function FAQ() {
         <div className="container">
             <div className="text-center mb-12">
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                    Frequently Asked Questions
+                    Technical & Economic Queries
                 </h2>
                 <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                    Got questions? We have answers. If you don't find what you're looking for here, feel free to reach out to our team in Discord.
+                    We believe in full transparency. Here are answers to common questions about our protocol mechanics, risk models, and fee structures. If your question is not here, our Discord is open for deeper discussions.
                 </p>
             </div>
             <div className="mx-auto max-w-3xl">
