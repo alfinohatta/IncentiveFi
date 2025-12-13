@@ -1,9 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
 import Section from "@/components/ui/section";
-import Image from "next/image";
-import { placeholderImages } from "@/lib/placeholder-images";
-
-const aboutImage = placeholderImages.find(img => img.id === 'about-us-1');
 
 export default function About() {
   return (
@@ -20,19 +16,10 @@ export default function About() {
             Our cutting-edge technology and user-centric design make it seamless to connect with buyers and sellers, unlocking new financial opportunities and enhancing capital efficiency across the decentralized ecosystem.
           </p>
         </div>
-        <Card className="overflow-hidden shadow-lg">
-          <CardContent className="p-0">
-          {aboutImage && (
-            <Image
-              src={aboutImage.imageUrl}
-              alt={aboutImage.description}
-              width={600}
-              height={500}
-              className="w-full h-auto object-cover"
-              data-ai-hint={aboutImage.imageHint}
-            />
-          )}
-          </CardContent>
+        <Card className="overflow-hidden shadow-lg aspect-[6/5] bg-muted flex items-center justify-center">
+            <CardContent className="p-0">
+                <div className="text-muted-foreground">Image removed</div>
+            </CardContent>
         </Card>
       </div>
     </Section>

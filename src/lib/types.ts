@@ -7,7 +7,6 @@ export interface Service {
     icon: React.ReactNode;
     title: string;
     description: string;
-    imageId: string;
 }
 
 export interface Claim {
@@ -15,7 +14,6 @@ export interface Claim {
     title: string;
     platform: string;
     value: string;
-    imageId: string;
     type: 'staking' | 'airdrops' | 'lp';
 }
 
@@ -33,7 +31,6 @@ export interface Testimonial {
     name: string;
     title: string;
     quote: string;
-    imageId: string;
 }
 
 export interface FaqItem {

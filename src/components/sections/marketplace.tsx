@@ -2,9 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import Section from "@/components/ui/section";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { placeholderImages } from "@/lib/placeholder-images";
 import { ArrowRightLeft } from "lucide-react";
-import Image from "next/image";
 
 const claims = [
   { id: 1, title: "Vested Seed Tokens", platform: "Protocol X", value: "1,500 USDC", imageId: "marketplace-1", type: "staking" },
@@ -16,8 +14,6 @@ const claims = [
 ]
 
 export default function Marketplace() {
-  const getImage = (id: string) => placeholderImages.find(img => img.id === id);
-
   return (
     <Section id="marketplace" className="bg-secondary/50">
       <div className="container">
@@ -40,28 +36,28 @@ export default function Marketplace() {
           <TabsContent value="all">
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {claims.map((claim) => (
-                <ClaimCard key={claim.id} {...claim} image={getImage(claim.imageId)} />
+                <ClaimCard key={claim.id} {...claim} />
               ))}
             </div>
           </TabsContent>
           <TabsContent value="staking">
              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {claims.filter(c => c.type === 'staking').map((claim) => (
-                <ClaimCard key={claim.id} {...claim} image={getImage(claim.imageId)} />
+                <ClaimCard key={claim.id} {...claim} />
               ))}
             </div>
           </TabsContent>
           <TabsContent value="airdrops">
              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {claims.filter(c => c.type === 'airdrops').map((claim) => (
-                <ClaimCard key={claim.id} {...claim} image={getImage(claim.imageId)} />
+                <ClaimCard key={claim.id} {...claim} />
               ))}
             </div>
           </TabsContent>
           <TabsContent value="lp">
              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {claims.filter(c => c.type === 'lp').map((claim) => (
-                <ClaimCard key={claim.id} {...claim} image={getImage(claim.imageId)} />
+                <ClaimCard key={claim.id} {...claim} />
               ))}
             </div>
           </TabsContent>
@@ -71,19 +67,12 @@ export default function Marketplace() {
   );
 }
 
-function ClaimCard({ title, platform, value, image }: { title: string; platform: string; value: string; image: any }) {
+function ClaimCard({ title, platform, value }: { title: string; platform: string; value: string; }) {
   return (
     <Card className="overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl">
-      {image && 
-        <Image
-          src={image.imageUrl}
-          alt={image.description}
-          width={400}
-          height={250}
-          className="h-48 w-full object-cover"
-          data-ai-hint={image.imageHint}
-        />
-      }
+      <div className="h-48 w-full object-cover bg-muted flex items-center justify-center">
+        <div className="text-muted-foreground">Image removed</div>
+      </div>
       <CardHeader>
         <CardTitle>{title}</CardTitle>
         <CardDescription>{platform}</CardDescription>

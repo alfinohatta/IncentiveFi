@@ -1,8 +1,7 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Card, CardContent } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import Section from "@/components/ui/section";
-import { placeholderImages } from "@/lib/placeholder-images";
 
 const testimonials = [
   {
@@ -26,8 +25,6 @@ const testimonials = [
 ];
 
 export default function Testimonials() {
-  const getImage = (id: string) => placeholderImages.find(img => img.id === id);
-
   return (
     <Section id="testimonials" className="bg-secondary/50">
         <div className="container">
@@ -47,9 +44,7 @@ export default function Testimonials() {
                 className="w-full"
             >
                 <CarouselContent>
-                    {testimonials.map((testimonial, index) => {
-                        const image = getImage(testimonial.imageId);
-                        return (
+                    {testimonials.map((testimonial, index) => (
                         <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
                             <div className="p-1">
                                 <Card className="h-full shadow-lg">
@@ -59,7 +54,6 @@ export default function Testimonials() {
                                         </blockquote>
                                         <div className="flex items-center gap-4">
                                             <Avatar>
-                                                {image && <AvatarImage src={image.imageUrl} alt={image.description} data-ai-hint={image.imageHint} />}
                                                 <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
                                             </Avatar>
                                             <div>
@@ -71,7 +65,7 @@ export default function Testimonials() {
                                 </Card>
                             </div>
                         </CarouselItem>
-                    )})}
+                    ))}
                 </CarouselContent>
                 <CarouselPrevious />
                 <CarouselNext />

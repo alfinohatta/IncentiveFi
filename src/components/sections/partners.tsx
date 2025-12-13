@@ -1,9 +1,6 @@
 import Section from "@/components/ui/section";
-import { placeholderImages } from "@/lib/placeholder-images";
-import Image from "next/image";
 
-const partnerIds = ["partner-1", "partner-2", "partner-3", "partner-4", "partner-5"];
-const partners = placeholderImages.filter(img => partnerIds.includes(img.id));
+const partnerLogos = ["Innovatech", "QuantumLeap", "Vertex", "Aether", "Nexus"];
 
 export default function Partners() {
   return (
@@ -16,16 +13,11 @@ export default function Partners() {
                 We collaborate with the most innovative projects in the DeFi ecosystem to unlock value and drive growth.
             </p>
             <div className="mt-12 grid grid-cols-2 items-center justify-center gap-8 sm:grid-cols-3 md:grid-cols-5">
-                {partners.map(partner => (
-                    <div key={partner.id} className="flex justify-center">
-                        <Image
-                            src={partner.imageUrl}
-                            alt={partner.description}
-                            width={140}
-                            height={70}
-                            className="object-contain grayscale transition-all hover:grayscale-0"
-                            data-ai-hint={partner.imageHint}
-                        />
+                {partnerLogos.map(logo => (
+                    <div key={logo} className="flex justify-center">
+                        <div className="flex h-[70px] w-[140px] items-center justify-center rounded-lg bg-muted text-muted-foreground grayscale transition-all hover:grayscale-0">
+                           {logo}
+                        </div>
                     </div>
                 ))}
             </div>

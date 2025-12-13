@@ -56,7 +56,6 @@ export default function Footer() {
                   <li><Link href="#careers" className="text-sm text-muted-foreground hover:text-foreground">Careers</Link></li>
                   <li><Link href="#events" className="text-sm text-muted-foreground hover:text-foreground">Events</Link></li>
                   <li><Link href="#contact" className="text-sm text-muted-foreground hover:text-foreground">Contact</Link></li>
-                  <li><Link href="/designer-tool" className="text-sm text-muted-foreground hover:text-foreground">Designer Tool</Link></li>
                 </ul>
               </div>
               <div>

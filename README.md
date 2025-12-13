@@ -5,7 +5,6 @@ This is a Next.js application for IncentiveFi, a premier marketplace for DeFi cl
 ## Core Features
 
 - **Interactive 3D Characters**: Engaging 3D visuals related to DeFi concepts.
-- **Dynamic DeFi Category Animations**: A Generative AI-powered tool for designers to create motion animations for DeFi categories.
 - **Claims Marketplace**: A secondary market for users to trade, liquidate, or claim value from DeFi positions.
 - **Fully Responsive Design**: Adapts seamlessly to desktop, tablet, and mobile devices.
 - **Comprehensive Content Sections**: Detailed information about IncentiveFi's offerings across multiple sections.

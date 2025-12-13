@@ -1,8 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Section from "@/components/ui/section";
-import { placeholderImages } from "@/lib/placeholder-images";
 import { ArrowRightLeft, CandlestickChart, ShieldCheck } from "lucide-react";
-import Image from "next/image";
 
 const services = [
     {
@@ -26,8 +24,6 @@ const services = [
 ]
 
 export default function Services() {
-  const getImage = (id: string) => placeholderImages.find(img => img.id === id);
-
   return (
     <Section id="services">
         <div className="container">
@@ -41,20 +37,11 @@ export default function Services() {
             </div>
             <div className="grid gap-8 md:grid-cols-3">
                 {services.map(service => {
-                    const image = getImage(service.imageId);
                     return (
                         <Card key={service.title} className="text-center shadow-lg transition-shadow hover:shadow-xl">
-                            {image && 
-                                <div className="relative h-40 w-full overflow-hidden rounded-t-lg">
-                                    <Image
-                                        src={image.imageUrl}
-                                        alt={image.description}
-                                        fill
-                                        className="object-cover"
-                                        data-ai-hint={image.imageHint}
-                                    />
-                                </div>
-                            }
+                            <div className="relative h-40 w-full overflow-hidden rounded-t-lg bg-muted flex items-center justify-center">
+                                <div className="text-muted-foreground">Image removed</div>
+                            </div>
                             <CardHeader className="items-center">
                                 <div className="bg-primary/10 p-3 rounded-full mb-4">
                                     {service.icon}

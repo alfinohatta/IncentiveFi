@@ -1,12 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Section from "@/components/ui/section";
-import { placeholderImages } from "@/lib/placeholder-images";
 import { Calendar, MapPin } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-
-const eventImage = placeholderImages.find(img => img.id === 'event-1');
 
 export default function Events() {
   return (
@@ -23,17 +19,9 @@ export default function Events() {
             <Card className="overflow-hidden shadow-lg transition-shadow hover:shadow-xl">
                 <CardContent className="p-0">
                     <div className="grid md:grid-cols-2">
-                        {eventImage && (
-                        <div className="relative h-64 md:h-full">
-                             <Image
-                                src={eventImage.imageUrl}
-                                alt={eventImage.description}
-                                fill
-                                className="object-cover"
-                                data-ai-hint={eventImage.imageHint}
-                            />
+                        <div className="relative h-64 md:h-full bg-muted flex items-center justify-center">
+                           <div className="text-muted-foreground">Image removed</div>
                         </div>
-                        )}
                         <div className="p-8">
                             <h3 className="text-2xl font-bold">DeFiCON Global 2024</h3>
                             <p className="mt-2 text-muted-foreground">
