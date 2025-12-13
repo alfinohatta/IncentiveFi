@@ -86,23 +86,6 @@
 }
 
 @layer utilities {
-  .highway-grid {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    background-image:
-      linear-gradient(to right, hsl(var(--border) / 0.4) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--border) / 0.4) 1px, transparent 1px);
-    background-size: 4rem 4rem;
-    animation: pan-grid 60s linear infinite;
-  }
-
-  @keyframes pan-grid {
-    from { background-position: 0 0; }
-    to { background-position: -200% 0; }
-  }
-
   .animate-highway-lane-normal {
     animation: highway-scroll-normal 40s linear infinite;
     top: 2rem;

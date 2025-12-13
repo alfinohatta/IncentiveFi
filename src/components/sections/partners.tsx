@@ -1,5 +1,5 @@
 import Section from "@/components/ui/section";
-import { cn } from "@/lib/utils";
+import ThreeBackground from "../three-background";
 
 const partners = [
     { name: "Protocol Labs", lane: 1, speed: "normal" },
@@ -18,10 +18,9 @@ const partners = [
 
 export default function Partners() {
   return (
-    <Section id="partners" className="relative !py-24 sm:!py-32 md:!py-40 overflow-hidden bg-gradient-to-b from-secondary/50 to-background">
+    <Section id="partners" className="relative !py-24 sm:!py-32 md:!py-40 overflow-hidden bg-background">
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(var(--primary-rgb),0.1),transparent_70%)]"></div>
-        <div className="highway-grid"></div>
+        <ThreeBackground />
       </div>
       <div className="container relative z-10 text-center">
         <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
