@@ -1,3 +1,118 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "about-us-1",
+      "description": "A modern office space with people collaborating around a futuristic interface.",
+      "imageUrl": "https://images.unsplash.com/photo-1674916974220-cd14d1c72e87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmdXR1cmlzdGljJTIwb2ZmaWNlJTIwY29sbGFib3JhdGlvbnxlbnwwfHx8fDE3NjU2MDYyNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "futuristic office collaboration"
+    },
+    {
+      "id": "service-1",
+      "description": "Abstract visualization of data flowing between two points.",
+      "imageUrl": "https://images.unsplash.com/photo-1684610529682-553625a1ffed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkYXRhJTIwZmxvd3xlbnwwfHx8fDE3NjU1ODg4OTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data flow"
+    },
+    {
+      "id": "service-2",
+      "description": "Holographic chart showing upward trend.",
+      "imageUrl": "https://images.unsplash.com/photo-1613357949652-e07714cb4473?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxob2xvZ3JhcGhpYyUyMGNoYXJ0fGVufDB8fHx8MTc2NTYwNjI2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "holographic chart"
+    },
+    {
+      "id": "service-3",
+      "description": "A digital shield protecting a network of nodes.",
+      "imageUrl": "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkaWdpdGFsJTIwc2VjdXJpdHl8ZW58MHx8fHwxNzY1NTg2NDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital security"
+    },
+    {
+      "id": "marketplace-1",
+      "description": "Glowing crystal representing valuable tokens.",
+      "imageUrl": "https://images.unsplash.com/photo-1718619578178-8aa82f5dc8ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxnbG93aW5nJTIwY3J5c3RhbHxlbnwwfHx8fDE3NjU1MjQyNzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "glowing crystal"
+    },
+    {
+      "id": "marketplace-2",
+      "description": "A futuristic parachute dropping glowing packages.",
+      "imageUrl": "https://images.unsplash.com/photo-1623010934050-9ae1e66cadd7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjcnlwdG8lMjBhaXJkcm9wfGVufDB8fHx8MTc2NTYwNjI2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "crypto airdrop"
+    },
+    {
+      "id": "marketplace-3",
+      "description": "Interconnected pools of liquid light.",
+      "imageUrl": "https://images.unsplash.com/photo-1611385104263-5a3b94951346?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxsaXF1aWRpdHklMjBwb29sfGVufDB8fHx8MTc2NTYwNjI2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "liquidity pool"
+    },
+    {
+      "id": "marketplace-4",
+      "description": "A plant growing out of a pile of digital coins.",
+      "imageUrl": "https://images.unsplash.com/photo-1737301214226-3f959016436f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkaWdpdGFsJTIwZ3Jvd3RofGVufDB8fHx8MTc2NTYwNjI2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital growth"
+    },
+    {
+      "id": "marketplace-5",
+      "description": "A digital balance scale weighing two different tokens.",
+      "imageUrl": "https://images.unsplash.com/photo-1607125516845-fa8a14db083a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkaWdpdGFsJTIwYmFsYW5jZXxlbnwwfHx8fDE3NjU2MDYyNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital balance"
+    },
+    {
+      "id": "marketplace-6",
+      "description": "A digital farm with rows of glowing data crops.",
+      "imageUrl": "https://images.unsplash.com/photo-1758522965796-8febf9c4f4e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkYXRhJTIwZmFybXxlbnwwfHx8fDE3NjU2MDYyNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data farm"
+    },
+    {
+      "id": "testimonial-1",
+      "description": "Portrait of a smiling man.",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1573603867003-89f5fd7a7576?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cHJvZmVzc2lvbmFsJTIwbWFufGVufDB8fHx8MTc2NTU2NDQxMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional man"
+    },
+    {
+      "id": "testimonial-2",
+      "description": "Portrait of a smiling woman.",
+      "imageUrl": "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjB3b21hbnxlbnwwfHx8fDE3NjU1MjM2ODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional woman"
+    },
+    {
+      "id": "testimonial-3",
+      "description": "Portrait of a person with a thoughtful expression.",
+      "imageUrl": "https://images.unsplash.com/photo-1761055922689-d76dd2853ba1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0aG91Z2h0ZnVsJTIwcGVyc29ufGVufDB8fHx8MTc2NTUyMjk2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "thoughtful person"
+    },
+    {
+      "id": "partner-1",
+      "description": "Logo for a fictional company 'Innovatech'.",
+      "imageUrl": "https://images.unsplash.com/photo-1662052955098-042b46e60c2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0ZWNoJTIwbG9nb3xlbnwwfHx8fDE3NjU2MDYyNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tech logo"
+    },
+    {
+      "id": "partner-2",
+      "description": "Logo for a fictional company 'QuantumLeap'.",
+      "imageUrl": "https://images.unsplash.com/photo-1679676057052-69f07449ea8e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmaW5hbmNlJTIwbG9nb3xlbnwwfHx8fDE3NjU1Mjk4ODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "finance logo"
+    },
+    {
+      "id": "partner-3",
+      "description": "Logo for a fictional company 'Vertex'.",
+      "imageUrl": "https://images.unsplash.com/photo-1761625424632-c6adc86211d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwcm90b2NvbCUyMGxvZ298ZW58MHx8fHwxNzY1NjA2MjYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "protocol logo"
+    },
+    {
+      "id": "partner-4",
+      "description": "Logo for a fictional company 'Aether'.",
+      "imageUrl": "https://images.unsplash.com/photo-1761811144123-98b7202541b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxuZXR3b3JrJTIwbG9nb3xlbnwwfHx8fDE3NjU2MDYyNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "network logo"
+    },
+    {
+      "id": "partner-5",
+      "description": "Logo for a fictional company 'Nexus'.",
+      "imageUrl": "https://images.unsplash.com/photo-1679673989004-6318d3e203e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjaGFpbiUyMGxvZ298ZW58MHx8fHwxNzY1NjA2MjYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chain logo"
+    },
+    {
+      "id": "event-1",
+      "description": "A large conference hall with a speaker on stage and an audience.",
+      "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb25mZXJlbmNlJTIwaGFsbHxlbnwwfHx8fDE3NjU1Mjc1MTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "conference hall"
+    }
+  ]
 }
