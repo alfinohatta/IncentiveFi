@@ -15,7 +15,7 @@ export default function Contact() {
                 Let's Connect
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                Whether you're a protocol looking to integrate, a trader with feedback, or just curious, our team is ready to chat. Reach out and let's build the future together.
+                Whether you're a protocol founder exploring liquidity options, a trader with feedback, or a developer curious about our stack, our team is ready to chat.
             </p>
         </div>
         <div className="grid gap-12 md:grid-cols-2">
@@ -26,7 +26,7 @@ export default function Contact() {
                 </div>
                 <div>
                     <h3 className="text-xl font-semibold">Partnerships & Integrations</h3>
-                    <p className="text-muted-foreground">Contact our partnerships team.</p>
+                    <p className="text-muted-foreground">For protocols, DAOs, and VCs looking to integrate or build on top of our infrastructure.</p>
                     <a href="mailto:partners@incentivefi.com" className="text-primary hover:underline">partners@incentivefi.com</a>
                 </div>
             </div>
@@ -35,9 +35,9 @@ export default function Contact() {
                     <Phone className="h-6 w-6" />
                 </div>
                 <div>
-                    <h3 className="text-xl font-semibold">General Support</h3>
-                    <p className="text-muted-foreground">Available during business hours.</p>
-                    <a href="tel:+1234567890" className="text-primary hover:underline">+1 (234) 567-890</a>
+                    <h3 className="text-xl font-semibold">General & Community Support</h3>
+                    <p className="text-muted-foreground">For general inquiries and community support, join our Discord server.</p>
+                    <a href="#" className="text-primary hover:underline">Join our Discord</a>
                 </div>
             </div>
             <div className="flex items-start gap-4">
@@ -46,28 +46,28 @@ export default function Contact() {
                 </div>
                 <div>
                     <h3 className="text-xl font-semibold">Headquarters</h3>
-                    <p className="text-muted-foreground">123 Innovation Drive, Crypto Valley, 89701</p>
+                    <p className="text-muted-foreground">123 Innovation Drive, Crypto Valley, 89701, Distributed</p>
                 </div>
             </div>
           </div>
           <Card className="shadow-lg">
             <CardHeader>
               <CardTitle>Send a Direct Message</CardTitle>
-              <CardDescription>Your message will be routed to the appropriate team.</CardDescription>
+              <CardDescription>Your message will be routed to the appropriate team member.</CardDescription>
             </CardHeader>
             <CardContent>
               <form className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="name">Your Name</Label>
-                  <Input id="name" placeholder="e.g. Jane Doe" />
+                  <Label htmlFor="name">Your Name or Pseudonym</Label>
+                  <Input id="name" placeholder="e.g. Jane Doe or 0xdegen.eth" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email">Your Email</Label>
-                  <Input id="email" type="email" placeholder="jane.doe@example.com" />
+                  <Label htmlFor="email">Your Email or Telegram</Label>
+                  <Input id="email" type="email" placeholder="jane@example.com or @janedoe" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="message">Your Message</Label>
-                  <Textarea id="message" placeholder="I'd like to learn more about..." rows={5} />
+                  <Textarea id="message" placeholder="I'd like to learn more about how your smart contracts handle claim disputes..." rows={5} />
                 </div>
                 <Button type="submit" className="w-full">Submit Inquiry</Button>
               </form>

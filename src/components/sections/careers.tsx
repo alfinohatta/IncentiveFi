@@ -7,13 +7,13 @@ export default function Careers() {
     <Section id="careers" className="bg-secondary/50">
         <div className="container text-center">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">
-                Build the Future of On-Chain Finance
+                Design the Future of On-Chain Finance
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                We are a team of builders, innovators, and DeFi natives dedicated to solving some of the industry's most challenging problems. If you are driven by the prospect of creating truly novel financial primitives and empowering users, you'll feel right at home.
+                We are a small, agile team of builders, researchers, and DeFi natives obsessed with solving the industry's most complex liquidity challenges. If you are driven by the prospect of creating novel financial primitives that empower users and redefine capital efficiency, we want to hear from you.
             </p>
             <Button asChild size="lg" className="mt-8">
-                <Link href="#">Explore Engineering & Research Roles</Link>
+                <Link href="#">View Open Roles in Engineering & Research</Link>
             </Button>
         </div>
     </Section>

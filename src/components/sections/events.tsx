@@ -13,7 +13,7 @@ export default function Events() {
                     Connect With Us Live
                 </h2>
                 <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                    Our team frequently speaks at and attends major industry events. Find us at our next conference to discuss the future of DeFi liquidity and claims trading.
+                    Our team is deeply embedded in the DeFi community and frequently contributes to the discourse at major industry events. Find us at our next conference to discuss the future of DeFi liquidity and claims trading.
                 </p>
             </div>
             <Card className="overflow-hidden shadow-lg transition-shadow hover:shadow-xl">
@@ -23,26 +23,26 @@ export default function Events() {
                            <div className="text-muted-foreground"></div>
                         </div>
                         <div className="p-8">
-                            <h3 className="text-2xl font-bold">Keynote at DeFiCON Global 2024</h3>
+                            <h3 className="text-2xl font-bold">Panel Discussion at ETHDenver 2025</h3>
                             <p className="mt-2 text-muted-foreground">
-                                Our founder will be delivering a keynote on "The Unseen Value: Building a Secondary Market for DeFi Claims."
+                                Our Head of Research will join a panel on "Financial Primitives for a Post-Airdrop World," exploring new mechanisms for value accrual and liquidity.
                             </p>
                             <div className="mt-6 space-y-4 text-sm text-muted-foreground">
                                 <div className="flex items-center gap-2">
                                     <Calendar className="h-4 w-4 text-primary" />
-                                    <span>October 27, 2024 - 11:00 AM GST</span>
+                                    <span>February 28, 2025 - 2:00 PM MST</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <MapPin className="h-4 w-4 text-primary" />
-                                    <span>Main Stage, Dubai Crypto Center</span>
+                                    <span>#BUIDLHub Stage, National Western Complex</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <Mic className="h-4 w-4 text-primary" />
-                                    <span>Session: The Future of On-Chain Derivatives</span>
+                                    <span>Session: The Future of On-Chain Derivatives & Points Markets</span>
                                 </div>
                             </div>
                             <Button asChild size="lg" className="mt-8">
-                                <Link href="#">Add to Calendar</Link>
+                                <Link href="#">Add to Google Calendar</Link>
                             </Button>
                         </div>
                     </div>

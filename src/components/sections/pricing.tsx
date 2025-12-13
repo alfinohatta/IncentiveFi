@@ -9,24 +9,24 @@ const pricingTiers = [
         name: "Retail Trader",
         price: "0.5%",
         priceSuffix: " per trade",
-        description: "For individuals looking to trade claims occasionally.",
-        features: ["Access to all listed markets", "Unlimited browsing and bidding", "Standard email & Discord support", "Portfolio tracking"],
+        description: "For individuals seeking to optimize their DeFi portfolio and unlock liquidity.",
+        features: ["Access to all public markets", "Unlimited browsing and bidding", "Standard Discord & email support", "Portfolio tracking and analytics"],
         cta: "Start Trading"
     },
     {
         name: "Power User",
         price: "0.2%",
         priceSuffix: " per trade",
-        description: "For active traders and market makers.",
-        features: ["Discounted trading fees", "Full API access for automation", "Priority support queue", "Advanced on-chain analytics"],
+        description: "For active traders, airdrop hunters, and market makers.",
+        features: ["Substantially reduced trading fees", "Full API access for automated strategies", "Priority support with <1hr response", "Advanced on-chain analytics and export"],
         cta: "Unlock Pro Features",
         isFeatured: true
     },
     {
-        name: "Institution",
+        name: "Institution & Protocol",
         price: "Custom",
-        description: "For funds, protocols, and large-scale operations.",
-        features: ["All Pro features", "Bespoke integration support", "Dedicated account management", "OTC desk access & block trades"],
+        description: "For funds, protocols, and large-scale treasury management.",
+        features: ["All Pro features included", "Bespoke integration & smart contract support", "Dedicated account and technical manager", "Access to OTC desk for block trades"],
         cta: "Contact Institutional Sales"
     }
 ]
@@ -40,7 +40,7 @@ export default function Pricing() {
                     Transparent and Simple Pricing
                 </h2>
                 <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                    Our fee structure is designed to be fair and straightforward. No hidden costs, no subscription fees. Only pay for what you use.
+                    Our fee structure is designed to be fair, straightforward, and aligned with your success. No hidden costs, no subscription fees. Only pay when you trade.
                 </p>
             </div>
             <div className="grid gap-8 sm:grid-cols-1 md:grid-cols-3">

@@ -5,12 +5,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowRightLeft } from "lucide-react";
 
 const claims = [
-  { id: 1, title: "Protocol X Seed Tokens (12-mo vest)", platform: "Protocol X", value: "1,500 USDC", imageId: "marketplace-1", type: "staking" },
-  { id: 2, title: "ZkSync Airdrop Allocation (Tier 2)", platform: "ZkSync", value: "Est. 800 USDC", imageId: "marketplace-2", type: "airdrops" },
-  { id: 3, title: "USDC/ETH LP on Velodrome", platform: "Velodrome", value: "3,250 USDC", imageId: "marketplace-3", type: "lp" },
-  { id: 4, title: "EigenLayer Restaked ETH Rewards", platform: "EigenLayer", value: "Est. 650 USDC", imageId: "marketplace-4", type: "staking" },
-  { id: 5, title: "LayerZero Airdrop Allocation", platform: "LayerZero", value: "Est. 2,100 USDC", imageId: "marketplace-5", type: "airdrops" },
-  { id: 6, title: "GMX GLP Position with 2x Leverage", platform: "GMX", value: "4,500 USDC", imageId: "marketplace-6", type: "lp" },
+  { id: 1, title: "Unvested Series A Equity (18-mo cliff)", platform: "ACME DeFi", value: "2,500 USDC", imageId: "marketplace-1", type: "staking" },
+  { id: 2, title: "Blast Gold Distribution (Dev Allocation)", platform: "Blast", value: "Est. 1,200 USDC", imageId: "marketplace-2", type: "airdrops" },
+  { id: 3, title: "Pendle PT-eETH Position (Dec 2024)", platform: "Pendle", value: "5,500 USDC", imageId: "marketplace-3", type: "lp" },
+  { id: 4, title: "EigenLayer Points (Pre-TGE)", platform: "EigenLayer", value: "Est. 950 USDC", imageId: "marketplace-4", type: "staking" },
+  { id: 5, title: "Hyperlane Airdrop Allocation (Top 1%)", platform: "Hyperlane", value: "Est. 3,500 USDC", imageId: "marketplace-5", type: "airdrops" },
+  { id: 6, title: "Ethena USDe LP with 2x Shards", platform: "Ethena", value: "8,200 USDC", imageId: "marketplace-6", type: "lp" },
 ]
 
 export default function Marketplace() {
@@ -22,13 +22,13 @@ export default function Marketplace() {
                 Live Claims Marketplace
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                Browse active listings for tokenized DeFi claims. Find immediate liquidity for your positions or discover discounted future assets.
+                Explore active listings for tokenized DeFi claims. Secure immediate liquidity for your future assets or acquire promising positions at a market-driven discount.
             </p>
         </div>
         <Tabs defaultValue="all" className="w-full">
           <TabsList className="grid w-full max-w-md mx-auto grid-cols-4 mb-8">
             <TabsTrigger value="all">All Claims</TabsTrigger>
-            <TabsTrigger value="staking">Vesting & Staking</TabsTrigger>
+            <TabsTrigger value="staking">Vesting & Points</TabsTrigger>
             <TabsTrigger value="airdrops">Airdrops</TabsTrigger>
             <TabsTrigger value="lp">LP Positions</TabsTrigger>
           </TabsList>

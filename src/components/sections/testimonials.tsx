@@ -5,27 +5,27 @@ import Section from "@/components/ui/section";
 
 const testimonials = [
   {
-    name: "Alex Johnson",
-    title: "Seed Investor @ Protocol X",
-    quote: "IncentiveFi is a game-changer for early-stage investors. I was able to hedge a portion of my seed investment by selling a claim on my future tokens. This de-risked my position and gave me capital to deploy elsewhere. Brilliant.",
+    name: "0xdegen.eth",
+    title: "Seed Investor & DeFi Analyst",
+    quote: "IncentiveFi is an indispensable tool for managing early-stage investments. I offloaded 30% of my vested tokens to de-risk my initial position and recycled the capital into a new opportunity. This is capital efficiency maximized.",
     imageId: "testimonial-1"
   },
   {
-    name: "Sarah Lee",
-    title: "Airdrop Farmer",
-    quote: "Farming airdrops is competitive. IncentiveFi lets me lock in profits on my allocations before the token even launches. It's an essential tool for managing my portfolio and realizing gains without market volatility.",
+    name: "Jenna",
+    title: "Full-Time Airdrop Farmer",
+    quote: "The ability to hedge against airdrop valuation swings is a complete game-changer. I sold a claim on my ZkSync allocation to lock in profits, completely avoiding the post-launch volatility. Essential for any serious farmer.",
     imageId: "testimonial-2"
   },
   {
-    name: "Mike Chen",
-    title: "Head of DeFi @ Crypto Ventures",
-    quote: "We use IncentiveFi to gain early exposure to promising projects before their tokens are liquid. It provides a unique, market-driven way to invest in the future of an ecosystem. The platform's security and design are top-notch.",
+    name: "Valhalla Ventures",
+    title: "DeFi-Native Venture Fund",
+    quote: "We use IncentiveFi for early, on-chain exposure to protocols we believe in, even before their tokens are liquid. The platform's security architecture and transparent order books make it a trusted source of alpha for our fund.",
     imageId: "testimonial-3"
   },
    {
-    name: "DAO Contributor",
-    title: "Governance at StableDAO",
-    quote: "Our DAO's treasury had significant locked assets. Using IncentiveFi, we created a market for claims on these assets, providing immediate working capital for our operations without selling our core holdings. It's a powerful treasury management tool.",
+    name: "Merit Circle DAO",
+    title: "Gaming DAO Treasury Manager",
+    quote: "Our treasury had significant locked assets from ecosystem partnerships. IncentiveFi allowed us to create a liquid market for claims on these assets, funding three new incubation projects without touching our core holdings.",
     imageId: "testimonial-4"
   }
 ];
@@ -36,10 +36,10 @@ export default function Testimonials() {
         <div className="container">
             <div className="text-center mb-12">
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                    Trusted by the Community
+                    Trusted by On-Chain Natives
                 </h2>
                 <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                    From individual farmers to institutional funds, see how our users are leveraging IncentiveFi to unlock new financial strategies.
+                    From anon farmers to leading venture funds, see how our users are leveraging IncentiveFi to execute sophisticated financial strategies and unlock capital.
                 </p>
             </div>
             <Carousel

@@ -11,10 +11,10 @@ export default function Hero() {
         <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-12">
           <div className="space-y-6">
             <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
-              Unlock the Value of Your <span className="text-primary">Future DeFi Assets</span>
+              Trade Tomorrow's Tokens, <span className="text-primary">Today</span>
             </h1>
             <p className="max-w-xl text-lg text-muted-foreground sm:text-xl">
-              Don't wait for lock-up periods to end. Tokenize and trade your vested tokens, airdrop allocations, and staking rewards on the premier secondary market for DeFi claims.
+              Stop waiting on vesting schedules and unlock dates. Tokenize your future airdrop allocations, staking rewards, and vested equity. Gain immediate liquidity and capital efficiency on the premier secondary market for DeFi claims.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row">
               <Button asChild size="lg">
@@ -24,7 +24,7 @@ export default function Hero() {
               </Button>
               <Button asChild size="lg" variant="outline">
                 <Link href="#about">
-                  Discover How It Works <ArrowRight className="ml-2 h-5 w-5" />
+                  Learn The Mechanics <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
             </div>
