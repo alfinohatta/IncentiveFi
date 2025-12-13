@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import Section from "@/components/ui/section";
 import { Calendar, MapPin, Mic } from "lucide-react";
 import Link from "next/link";
+import ThreeOctahedron from "../three-octahedron";
 
 export default function Events() {
   return (
@@ -42,8 +43,8 @@ export default function Events() {
                                 <Link href="#">Add to Luma Calendar</Link>
                             </Button>
                         </div>
-                        <div className="relative h-64 md:h-full bg-muted flex items-center justify-center">
-                           <div className="text-muted-foreground"></div>
+                        <div className="relative h-64 md:h-full">
+                           <ThreeOctahedron />
                         </div>
                     </div>
                 </CardContent>

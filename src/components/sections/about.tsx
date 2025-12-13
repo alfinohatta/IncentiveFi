@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import Section from "@/components/ui/section";
+import ThreeTorus from "../three-torus";
 
 export default function About() {
   return (
@@ -16,10 +17,8 @@ export default function About() {
             We are architecting the definitive protocol for a secondary market in on-chain claims. Our platform provides the sophisticated financial tooling necessary for tokenizing and trading these future-dated assets with cryptographic security and precision. By transforming illiquid contractual commitments into fully liquid, tradable instruments, we dramatically improve capital velocity for protocols, their core contributors, and the wider investor ecosystem. This is the next evolutionary step in DeFi market structure.
           </p>
         </div>
-        <div className="flex items-center justify-center aspect-[6/5]">
-            <div className="w-full h-full bg-muted rounded-lg shadow-lg flex items-center justify-center">
-                <div className="text-muted-foreground"></div>
-            </div>
+        <div className="relative h-64 w-full md:h-96">
+            <ThreeTorus />
         </div>
       </div>
     </Section>

@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import Section from "@/components/ui/section";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowRightLeft } from "lucide-react";
+import ThreeDodecahedron from "../three-dodecahedron";
 
 const claims = [
   { id: 1, title: "LayerZero Pre-TGE Allocation (Top 0.1%)", platform: "LayerZero", value: "Est. 8,500 USDC", imageId: "marketplace-1", type: "airdrops" },
@@ -10,7 +11,7 @@ const claims = [
   { id: 3, title: "Pendle PT-weETH Position (Mat. Dec 2024)", platform: "Pendle Finance", value: "12,500 USDC", imageId: "marketplace-3", type: "lp" },
   { id: 4, title: "VC Seed Tokens (12-mo Linear Vest)", platform: "NewChain Protocol", value: "35,000 USDC", imageId: "marketplace-4", type: "staking" },
   { id: 5, title: "Hyperlane Airdrop Allocation (Validator)", platform: "Hyperlane", value: "Est. 7,800 USDC", imageId: "marketplace-5", type: "airdrops" },
-  { id: 6, a: "Ethena 20x Sharded USDe LP", platform: "Ethena Labs", value: "28,200 USDC", imageId: "marketplace-6", type: "lp" },
+  { id: 6, title: "Ethena 20x Sharded USDe LP", platform: "Ethena Labs", value: "28,200 USDC", imageId: "marketplace-6", type: "lp" },
 ]
 
 export default function Marketplace() {
@@ -70,8 +71,8 @@ export default function Marketplace() {
 function ClaimCard({ title, platform, value }: { title: string; platform: string; value: string; }) {
   return (
     <Card className="overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl flex flex-col">
-       <div className="h-48 w-full bg-muted flex items-center justify-center">
-            <div className="text-muted-foreground"></div>
+       <div className="relative h-48 w-full">
+            <ThreeDodecahedron />
         </div>
       <CardHeader>
         <CardTitle className="text-lg">{title}</CardTitle>

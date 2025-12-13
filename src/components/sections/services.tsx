@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Section from "@/components/ui/section";
 import { ArrowRightLeft, CandlestickChart, ShieldCheck } from "lucide-react";
+import ThreeTetrahedron from "../three-tetrahedron";
 
 const services = [
     {
@@ -39,8 +40,8 @@ export default function Services() {
                 {services.map(service => {
                     return (
                         <Card key={service.title} className="text-center shadow-lg transition-shadow hover:shadow-xl">
-                             <div className="relative h-40 w-full overflow-hidden rounded-t-lg bg-muted flex items-center justify-center">
-                                <div className="text-muted-foreground"></div>
+                             <div className="relative h-40 w-full overflow-hidden rounded-t-lg">
+                                <ThreeTetrahedron />
                             </div>
                             <CardHeader className="items-center">
                                 <div className="bg-primary/10 p-3 rounded-full mb-4">
