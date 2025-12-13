@@ -5,12 +5,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowRightLeft } from "lucide-react";
 
 const claims = [
-  { id: 1, title: "Vested Seed Tokens", platform: "Protocol X", value: "1,500 USDC", imageId: "marketplace-1", type: "staking" },
-  { id: 2, title: "Airdrop Allocation", platform: "NewChain", value: "Est. 800 USDC", imageId: "marketplace-2", type: "airdrops" },
-  { id: 3, title: "LP Position", platform: "StableSwap", value: "3,250 USDC", imageId: "marketplace-3", type: "lp" },
-  { id: 4, title: "Staking Rewards", platform: "LiquidStake", value: "650 USDC", imageId: "marketplace-4", type: "staking" },
-  { id: 5, title: "Governance Tokens", platform: "DAO Central", value: "2,100 USDC", imageId: "marketplace-5", type: "airdrops" },
-  { id: 6, title: "Yield Farming Claim", platform: "FarmFinance", value: "4,500 USDC", imageId: "marketplace-6", type: "lp" },
+  { id: 1, title: "Protocol X Seed Tokens (12-mo vest)", platform: "Protocol X", value: "1,500 USDC", imageId: "marketplace-1", type: "staking" },
+  { id: 2, title: "ZkSync Airdrop Allocation (Tier 2)", platform: "ZkSync", value: "Est. 800 USDC", imageId: "marketplace-2", type: "airdrops" },
+  { id: 3, title: "USDC/ETH LP on Velodrome", platform: "Velodrome", value: "3,250 USDC", imageId: "marketplace-3", type: "lp" },
+  { id: 4, title: "EigenLayer Restaked ETH Rewards", platform: "EigenLayer", value: "Est. 650 USDC", imageId: "marketplace-4", type: "staking" },
+  { id: 5, title: "LayerZero Airdrop Allocation", platform: "LayerZero", value: "Est. 2,100 USDC", imageId: "marketplace-5", type: "airdrops" },
+  { id: 6, title: "GMX GLP Position with 2x Leverage", platform: "GMX", value: "4,500 USDC", imageId: "marketplace-6", type: "lp" },
 ]
 
 export default function Marketplace() {
@@ -19,16 +19,16 @@ export default function Marketplace() {
       <div className="container">
         <div className="text-center mb-12">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                Claims Marketplace
+                Live Claims Marketplace
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                Discover, trade, and liquidate DeFi claims in our vibrant secondary market.
+                Browse active listings for tokenized DeFi claims. Find immediate liquidity for your positions or discover discounted future assets.
             </p>
         </div>
         <Tabs defaultValue="all" className="w-full">
           <TabsList className="grid w-full max-w-md mx-auto grid-cols-4 mb-8">
-            <TabsTrigger value="all">All</TabsTrigger>
-            <TabsTrigger value="staking">Staking</TabsTrigger>
+            <TabsTrigger value="all">All Claims</TabsTrigger>
+            <TabsTrigger value="staking">Vesting & Staking</TabsTrigger>
             <TabsTrigger value="airdrops">Airdrops</TabsTrigger>
             <TabsTrigger value="lp">LP Positions</TabsTrigger>
           </TabsList>
@@ -69,24 +69,24 @@ export default function Marketplace() {
 
 function ClaimCard({ title, platform, value }: { title: string; platform: string; value: string; }) {
   return (
-    <Card className="overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+    <Card className="overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl flex flex-col">
       <div className="h-48 w-full object-cover bg-muted flex items-center justify-center">
-        <div className="text-muted-foreground">Image removed</div>
+        <div className="text-muted-foreground"></div>
       </div>
       <CardHeader>
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>{platform}</CardDescription>
+        <CardTitle className="text-lg">{title}</CardTitle>
+        <CardDescription>Platform: {platform}</CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="flex-grow">
         <div className="flex justify-between items-center">
-          <span className="text-sm text-muted-foreground">Value</span>
+          <span className="text-sm text-muted-foreground">Current Market Value</span>
           <span className="font-bold text-lg">{value}</span>
         </div>
       </CardContent>
       <CardFooter>
         <Button className="w-full">
           <ArrowRightLeft className="mr-2 h-4 w-4" />
-          Trade Claim
+          View & Trade Claim
         </Button>
       </CardFooter>
     </Card>

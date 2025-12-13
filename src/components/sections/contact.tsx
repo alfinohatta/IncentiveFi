@@ -12,10 +12,10 @@ export default function Contact() {
       <div className="container">
         <div className="text-center mb-12">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                Get in Touch
+                Let's Connect
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                Have questions or want to partner with us? We'd love to hear from you.
+                Whether you're a protocol looking to integrate, a trader with feedback, or just curious, our team is ready to chat. Reach out and let's build the future together.
             </p>
         </div>
         <div className="grid gap-12 md:grid-cols-2">
@@ -25,9 +25,9 @@ export default function Contact() {
                     <Mail className="h-6 w-6" />
                 </div>
                 <div>
-                    <h3 className="text-xl font-semibold">Email</h3>
-                    <p className="text-muted-foreground">Reach out to us for any inquiries.</p>
-                    <a href="mailto:hello@incentivefi.com" className="text-primary hover:underline">hello@incentivefi.com</a>
+                    <h3 className="text-xl font-semibold">Partnerships & Integrations</h3>
+                    <p className="text-muted-foreground">Contact our partnerships team.</p>
+                    <a href="mailto:partners@incentivefi.com" className="text-primary hover:underline">partners@incentivefi.com</a>
                 </div>
             </div>
             <div className="flex items-start gap-4">
@@ -35,8 +35,8 @@ export default function Contact() {
                     <Phone className="h-6 w-6" />
                 </div>
                 <div>
-                    <h3 className="text-xl font-semibold">Phone</h3>
-                    <p className="text-muted-foreground">Mon-Fri from 9am to 5pm.</p>
+                    <h3 className="text-xl font-semibold">General Support</h3>
+                    <p className="text-muted-foreground">Available during business hours.</p>
                     <a href="tel:+1234567890" className="text-primary hover:underline">+1 (234) 567-890</a>
                 </div>
             </div>
@@ -45,31 +45,31 @@ export default function Contact() {
                     <MapPin className="h-6 w-6" />
                 </div>
                 <div>
-                    <h3 className="text-xl font-semibold">Office</h3>
-                    <p className="text-muted-foreground">123 Innovation Drive, Crypto Valley</p>
+                    <h3 className="text-xl font-semibold">Headquarters</h3>
+                    <p className="text-muted-foreground">123 Innovation Drive, Crypto Valley, 89701</p>
                 </div>
             </div>
           </div>
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle>Send us a message</CardTitle>
-              <CardDescription>Fill out the form and we'll get back to you shortly.</CardDescription>
+              <CardTitle>Send a Direct Message</CardTitle>
+              <CardDescription>Your message will be routed to the appropriate team.</CardDescription>
             </CardHeader>
             <CardContent>
               <form className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="name">Name</Label>
-                  <Input id="name" placeholder="Your Name" />
+                  <Label htmlFor="name">Your Name</Label>
+                  <Input id="name" placeholder="e.g. Jane Doe" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" placeholder="your@email.com" />
+                  <Label htmlFor="email">Your Email</Label>
+                  <Input id="email" type="email" placeholder="jane.doe@example.com" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="message">Message</Label>
-                  <Textarea id="message" placeholder="Your message..." rows={5} />
+                  <Label htmlFor="message">Your Message</Label>
+                  <Textarea id="message" placeholder="I'd like to learn more about..." rows={5} />
                 </div>
-                <Button type="submit" className="w-full">Send Message</Button>
+                <Button type="submit" className="w-full">Submit Inquiry</Button>
               </form>
             </CardContent>
           </Card>

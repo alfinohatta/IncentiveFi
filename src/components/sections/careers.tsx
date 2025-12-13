@@ -7,13 +7,13 @@ export default function Careers() {
     <Section id="careers" className="bg-secondary/50">
         <div className="container text-center">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">
-                Join Our Mission
+                Build the Future of On-Chain Finance
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                We're looking for passionate individuals to help us build the future of decentralized finance. If you're excited about innovation and creating value, we want to hear from you.
+                We are a team of builders, innovators, and DeFi natives dedicated to solving some of the industry's most challenging problems. If you are driven by the prospect of creating truly novel financial primitives and empowering users, you'll feel right at home.
             </p>
             <Button asChild size="lg" className="mt-8">
-                <Link href="#">View Open Positions</Link>
+                <Link href="#">Explore Engineering & Research Roles</Link>
             </Button>
         </div>
     </Section>

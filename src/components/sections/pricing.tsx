@@ -6,27 +6,28 @@ import Link from "next/link";
 
 const pricingTiers = [
     {
-        name: "Basic",
-        price: "Free",
-        description: "For individuals starting with DeFi claims.",
-        features: ["Browse marketplace", "Trade up to 1 claim/month", "Basic support"],
-        cta: "Get Started"
+        name: "Retail Trader",
+        price: "0.5%",
+        priceSuffix: " per trade",
+        description: "For individuals looking to trade claims occasionally.",
+        features: ["Access to all listed markets", "Unlimited browsing and bidding", "Standard email & Discord support", "Portfolio tracking"],
+        cta: "Start Trading"
     },
     {
-        name: "Pro",
-        price: "$49",
-        priceSuffix: "/ month",
-        description: "For active traders and power users.",
-        features: ["Unlimited trades", "Advanced analytics", "Priority support", "API access"],
-        cta: "Choose Pro",
+        name: "Power User",
+        price: "0.2%",
+        priceSuffix: " per trade",
+        description: "For active traders and market makers.",
+        features: ["Discounted trading fees", "Full API access for automation", "Priority support queue", "Advanced on-chain analytics"],
+        cta: "Unlock Pro Features",
         isFeatured: true
     },
     {
-        name: "Enterprise",
+        name: "Institution",
         price: "Custom",
-        description: "For institutions and large-scale operations.",
-        features: ["All Pro features", "Dedicated account manager", "Custom integrations", "On-chain AML/KYC"],
-        cta: "Contact Sales"
+        description: "For funds, protocols, and large-scale operations.",
+        features: ["All Pro features", "Bespoke integration support", "Dedicated account management", "OTC desk access & block trades"],
+        cta: "Contact Institutional Sales"
     }
 ]
 
@@ -36,10 +37,10 @@ export default function Pricing() {
         <div className="container">
             <div className="text-center mb-12">
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                    Flexible Pricing for Everyone
+                    Transparent and Simple Pricing
                 </h2>
                 <p className="mx-auto mt-4 max-w-xl text-muted-foreground md:text-xl">
-                    Choose the plan that's right for you and unlock the full potential of your DeFi assets.
+                    Our fee structure is designed to be fair and straightforward. No hidden costs, no subscription fees. Only pay for what you use.
                 </p>
             </div>
             <div className="grid gap-8 sm:grid-cols-1 md:grid-cols-3">
