@@ -32,13 +32,13 @@ const ThreeScene = () => {
       metalness: 0.1,
       roughness: 0.4,
       transparent: true,
-      opacity: 0.5,
+      opacity: 0.7,
     });
 
     const wireframeMaterial = new THREE.LineBasicMaterial({
       color: new THREE.Color('hsl(var(--primary))').getHex(),
       transparent: true,
-      opacity: 0.7,
+      opacity: 0.8,
     });
 
     // Mesh
