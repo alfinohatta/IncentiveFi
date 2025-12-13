@@ -1,5 +1,4 @@
 import Section from "@/components/ui/section";
-import ThreeBackground from "../three-background";
 
 const partners = [
     { name: "Protocol Labs" },
@@ -14,20 +13,25 @@ const partners = [
     { name: "Gauntlet" },
     { name: "ConsenSys" },
     { name: "Wintermute" },
+    { name: "Paradigm" },
+    { name: "a16z Crypto" },
+    { name: "Framework" },
+    { name: "Electric Capital" }
 ];
 
+// Duplicate partners to create a seamless loop
+const extendedPartners = [...partners, ...partners];
+
 const lanePartners = [
-    partners.slice(0, 4),
-    partners.slice(4, 8),
-    partners.slice(8, 12),
+    extendedPartners.slice(0, 8),
+    extendedPartners.slice(8, 16),
+    extendedPartners.slice(16, 24),
 ]
 
 export default function Partners() {
   return (
-    <Section id="partners" className="relative !py-24 sm:!py-32 md:!py-40 overflow-hidden bg-background">
-      <div className="absolute inset-0 z-0">
-        <ThreeBackground />
-      </div>
+    <Section id="partners" className="relative !py-24 sm:!py-32 md:!py-40 overflow-hidden">
+      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background to-secondary/20" />
       <div className="container relative z-10 text-center">
         <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
             Powering the Protocol Economy
@@ -37,23 +41,16 @@ export default function Partners() {
         </p>
       </div>
       <div className="relative z-10 mt-20 h-64 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-        <div className="absolute inset-0 flex flex-col gap-8">
+        <div className="absolute inset-y-0 left-0 flex flex-col justify-around h-full gap-8">
           {lanePartners.map((lane, laneIndex) => (
             <div 
               key={`lane-${laneIndex}`} 
-              className={`flex w-max animate-highway-lane-${laneIndex % 2 === 0 ? 'normal' : 'reverse'}`}
-              style={{ animationDuration: `${30 + laneIndex * 10}s` }}
+              className={`flex items-center shrink-0 ${laneIndex % 2 === 0 ? 'animate-highway-lane-normal' : 'animate-highway-lane-reverse'}`}
+              style={{ animationDuration: `${20 + laneIndex * 10}s` }}
             >
-              <div className="flex w-max flex-shrink-0 items-center gap-12 px-6">
-                {lane.map((partner, index) => (
-                    <PartnerLogo key={`${partner.name}-${index}`} name={partner.name} />
-                ))}
-              </div>
-              <div className="flex w-max flex-shrink-0 items-center gap-12 px-6">
-                {lane.map((partner, index) => (
-                    <PartnerLogo key={`duplicate-${partner.name}-${index}`} name={partner.name} />
-                ))}
-              </div>
+              {lane.map((partner, index) => (
+                  <PartnerLogo key={`${partner.name}-${index}`} name={partner.name} />
+              ))}
             </div>
           ))}
         </div>
@@ -64,7 +61,7 @@ export default function Partners() {
 
 const PartnerLogo = ({ name }: { name: string }) => {
     return (
-        <div className="flex h-[70px] w-[140px] items-center justify-center rounded-lg bg-card/60 backdrop-blur-sm border border-border/50 text-card-foreground shadow-md transition-all hover:border-primary hover:shadow-primary/20 hover:scale-105 font-semibold text-md text-center">
+        <div className="flex-shrink-0 mx-6 h-[70px] w-[160px] flex items-center justify-center rounded-lg bg-card/60 backdrop-blur-sm border border-border/50 text-card-foreground shadow-md transition-all hover:border-primary hover:shadow-primary/20 hover:scale-105 font-semibold text-md text-center">
            {name}
         </div>
     )
