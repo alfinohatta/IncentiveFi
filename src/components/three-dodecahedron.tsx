@@ -9,97 +9,99 @@ const ThreeDodecahedron = () => {
   useEffect(() => {
     if (!mountRef.current) return;
 
+    const currentMount = mountRef.current;
+
     // Scene
     const scene = new THREE.Scene();
 
     // Camera
-    const camera = new THREE.PerspectiveCamera(75, mountRef.current.clientWidth / mountRef.current.clientHeight, 0.1, 1000);
-    camera.position.z = 2.5;
+    const camera = new THREE.PerspectiveCamera(75, currentMount.clientWidth / currentMount.clientHeight, 0.1, 1000);
+    camera.position.z = 3.5;
 
     // Renderer
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(mountRef.current.clientWidth, mountRef.current.clientHeight);
+    renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
     renderer.setPixelRatio(window.devicePixelRatio);
-    mountRef.current.appendChild(renderer.domElement);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    currentMount.appendChild(renderer.domElement);
 
     // Geometry
-    const geometry = new THREE.DodecahedronGeometry(1, 0);
-    const wireframeGeometry = new THREE.WireframeGeometry(geometry);
+    const geometry = new THREE.DodecahedronGeometry(1.2, 0);
     
     // Materials
     const material = new THREE.MeshStandardMaterial({
       color: new THREE.Color('hsl(var(--primary))').getHex(),
-      metalness: 0.1,
-      roughness: 0.4,
-      transparent: true,
-      opacity: 0.7,
+      metalness: 0.8,
+      roughness: 0.2,
+      flatShading: false,
     });
 
     const wireframeMaterial = new THREE.LineBasicMaterial({
       color: new THREE.Color('hsl(var(--primary))').getHex(),
       transparent: true,
-      opacity: 0.8,
+      opacity: 0.1,
     });
 
     // Mesh
     const mesh = new THREE.Mesh(geometry, material);
-    const wireframe = new THREE.LineSegments(wireframeGeometry, wireframeMaterial);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    const wireframe = new THREE.LineSegments(new THREE.WireframeGeometry(geometry), wireframeMaterial);
     mesh.add(wireframe);
     scene.add(mesh);
 
     // Lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.2);
     scene.add(ambientLight);
 
-    const pointLight = new THREE.PointLight(new THREE.Color('hsl(var(--accent))').getHex(), 50, 100);
-    pointLight.position.set(3, 4, 5);
-    scene.add(pointLight);
+    const pointLight1 = new THREE.PointLight(new THREE.Color('hsl(var(--accent))').getHex(), 150, 100);
+    pointLight1.position.set(4, 5, 6);
+    pointLight1.castShadow = true;
+    scene.add(pointLight1);
+    
+    const pointLight2 = new THREE.PointLight(new THREE.Color('hsl(var(--primary))').getHex(), 100, 100);
+    pointLight2.position.set(-5, -4, -3);
+    scene.add(pointLight2);
 
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
-    directionalLight.position.set(-5, -3, -2);
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 2);
+    directionalLight.position.set(0, 10, 5);
+    directionalLight.castShadow = true;
+    directionalLight.shadow.mapSize.width = 1024;
+    directionalLight.shadow.mapSize.height = 1024;
     scene.add(directionalLight);
-
 
     // Animation
     const clock = new THREE.Clock();
     const animate = () => {
       const elapsedTime = clock.getElapsedTime();
-
-      mesh.rotation.y = elapsedTime * 0.4;
-      mesh.rotation.x = elapsedTime * 0.3;
-      
-      const scale = 1 + Math.cos(elapsedTime * 0.8) * 0.1;
-      mesh.scale.set(scale, scale, scale);
-
+      mesh.rotation.y = elapsedTime * 0.1;
+      mesh.rotation.x = elapsedTime * 0.15;
       requestAnimationFrame(animate);
       renderer.render(scene, camera);
     };
-
     animate();
 
     // Handle Resize
     const handleResize = () => {
-        if (mountRef.current) {
-            camera.aspect = mountRef.current.clientWidth / mountRef.current.clientHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(mountRef.current.clientWidth, mountRef.current.clientHeight);
-        }
+      if (currentMount) {
+        camera.aspect = currentMount.clientWidth / currentMount.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
+      }
     };
 
     const resizeObserver = new ResizeObserver(handleResize);
-    if (mountRef.current) {
-      resizeObserver.observe(mountRef.current);
-    }
+    resizeObserver.observe(currentMount);
     
     // Cleanup
     return () => {
       resizeObserver.disconnect();
-      if (mountRef.current) {
-        mountRef.current.removeChild(renderer.domElement);
+      if (currentMount) {
+        currentMount.removeChild(renderer.domElement);
       }
       geometry.dispose();
       material.dispose();
-      wireframeGeometry.dispose();
       wireframeMaterial.dispose();
       renderer.dispose();
     };
