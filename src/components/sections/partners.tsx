@@ -28,7 +28,6 @@ const lanePartners = [
 export default function Partners() {
   return (
     <Section id="partners" className="relative !py-24 sm:!py-32 md:!py-40 overflow-hidden">
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background to-secondary/20" />
       <div className="container relative z-10 text-center">
         <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
             Powering the Protocol Economy

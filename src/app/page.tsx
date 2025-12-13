@@ -11,10 +11,13 @@ import Events from '@/components/sections/events';
 import FAQ from '@/components/sections/faq';
 import Careers from '@/components/sections/careers';
 import Contact from '@/components/sections/contact';
+import ThreeCanvas from '@/components/three-canvas';
+import ThreeBackground from '@/components/three-background';
 
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col overflow-hidden">
+      <ThreeCanvas />
       <Header />
       <main className="flex-grow">
         <Hero />
@@ -23,7 +26,10 @@ export default function Home() {
         <Marketplace />
         <Pricing />
         <Testimonials />
-        <Partners />
+        <div className="relative">
+          <ThreeBackground />
+          <Partners />
+        </div>
         <Events />
         <FAQ />
         <Careers />

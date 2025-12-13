@@ -2,12 +2,14 @@
 
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { useThree } from '@/hooks/use-three';
 
 const ThreeTetrahedron = () => {
   const mountRef = useRef<HTMLDivElement>(null);
+  const { renderer } = useThree();
 
   useEffect(() => {
-    if (!mountRef.current) return;
+    if (!mountRef.current || !renderer) return;
     
     const currentMount = mountRef.current;
 
@@ -17,14 +19,6 @@ const ThreeTetrahedron = () => {
     // Camera
     const camera = new THREE.PerspectiveCamera(75, currentMount.clientWidth / currentMount.clientHeight, 0.1, 1000);
     camera.position.z = 2.5;
-
-    // Renderer
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
-    renderer.setPixelRatio(window.devicePixelRatio);
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    currentMount.appendChild(renderer.domElement);
 
     // Geometry
     const geometry = new THREE.TetrahedronGeometry(1.2, 0);
@@ -63,44 +57,49 @@ const ThreeTetrahedron = () => {
     directionalLight.castShadow = true;
     scene.add(directionalLight);
 
-
     // Animation
     const clock = new THREE.Clock();
+    let animationFrameId: number;
     const animate = () => {
       const elapsedTime = clock.getElapsedTime();
 
       mesh.rotation.y = elapsedTime * 0.2;
       mesh.rotation.x = elapsedTime * 0.2;
       
-      requestAnimationFrame(animate);
-      renderer.render(scene, camera);
+      animationFrameId = requestAnimationFrame(animate);
+
+      const { top, bottom, left, width, height } = currentMount.getBoundingClientRect();
+      const isVisible = top < window.innerHeight && bottom > 0;
+
+      if (isVisible) {
+          const positiveTop = Math.max(0, top);
+          renderer.setScissor(left, window.innerHeight - (positiveTop + height), width, height);
+          renderer.setScissorTest(true);
+          renderer.render(scene, camera);
+      }
     };
     animate();
 
-    // Handle Resize
     const handleResize = () => {
       if (currentMount) {
           camera.aspect = currentMount.clientWidth / currentMount.clientHeight;
           camera.updateProjectionMatrix();
-          renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
       }
     };
 
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(currentMount);
-    
+
     // Cleanup
     return () => {
+      cancelAnimationFrame(animationFrameId);
       resizeObserver.disconnect();
-      if (currentMount) {
-        currentMount.removeChild(renderer.domElement);
-      }
+      scene.remove(mesh);
       geometry.dispose();
       material.dispose();
       wireframeMaterial.dispose();
-      renderer.dispose();
     };
-  }, []);
+  }, [renderer]);
 
   return <div ref={mountRef} className="absolute inset-0" />;
 };
