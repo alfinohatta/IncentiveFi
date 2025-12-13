@@ -19,13 +19,10 @@ const partners = [
     { name: "Electric Capital" }
 ];
 
-// Duplicate partners to create a seamless loop
-const extendedPartners = [...partners, ...partners];
-
 const lanePartners = [
-    extendedPartners.slice(0, 8),
-    extendedPartners.slice(8, 16),
-    extendedPartners.slice(16, 24),
+    [...partners.slice(0, 8), ...partners.slice(0, 8)],
+    [...partners.slice(8, 16), ...partners.slice(8, 16)],
+    [...partners.slice(4, 12), ...partners.slice(4, 12)],
 ]
 
 export default function Partners() {
@@ -40,20 +37,30 @@ export default function Partners() {
             Our protocol is not an island. We are a composable primitive, deeply integrated with the most trusted and innovative infrastructure in DeFi. This ensures maximum security, cross-chain interoperability, and access to the deepest liquidity networks.
         </p>
       </div>
-      <div className="relative z-10 mt-20 h-64 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-        <div className="absolute inset-y-0 left-0 flex flex-col justify-around h-full gap-8">
+      <div className="relative z-10 mt-20 flex flex-col gap-8 h-64 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
           {lanePartners.map((lane, laneIndex) => (
             <div 
-              key={`lane-${laneIndex}`} 
-              className={`flex items-center shrink-0 ${laneIndex % 2 === 0 ? 'animate-highway-lane-normal' : 'animate-highway-lane-reverse'}`}
-              style={{ animationDuration: `${20 + laneIndex * 10}s` }}
+              key={`lane-${laneIndex}`}
+              className="flex w-max"
             >
-              {lane.map((partner, index) => (
-                  <PartnerLogo key={`${partner.name}-${index}`} name={partner.name} />
-              ))}
+              <div
+                className={`flex items-center shrink-0 ${laneIndex % 2 === 0 ? 'animate-highway-lane-normal' : 'animate-highway-lane-reverse'}`}
+                style={{ animationDuration: `${25 + laneIndex * 15}s` }}
+              >
+                {lane.map((partner, index) => (
+                    <PartnerLogo key={`${partner.name}-1-${index}`} name={partner.name} />
+                ))}
+              </div>
+              <div
+                className={`flex items-center shrink-0 ${laneIndex % 2 === 0 ? 'animate-highway-lane-normal' : 'animate-highway-lane-reverse'}`}
+                style={{ animationDuration: `${25 + laneIndex * 15}s` }}
+              >
+                {lane.map((partner, index) => (
+                    <PartnerLogo key={`${partner.name}-2-${index}`} name={partner.name} />
+                ))}
+              </div>
             </div>
           ))}
-        </div>
       </div>
     </Section>
   );
