@@ -24,35 +24,49 @@ const ThreeBackground = () => {
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
     renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     currentMount.appendChild(renderer.domElement);
 
     // Plane Geometry
-    const planeGeometry = new THREE.PlaneGeometry(50, 500, 100, 100);
+    const planeGeometry = new THREE.PlaneGeometry(50, 500, 200, 200);
     const material = new THREE.MeshStandardMaterial({
         color: new THREE.Color('hsl(var(--primary))').getHex(),
-        wireframe: true,
-        metalness: 0.2,
-        roughness: 0.8
+        metalness: 0.6,
+        roughness: 0.4,
+        side: THREE.DoubleSide,
     });
     const plane = new THREE.Mesh(planeGeometry, material);
     plane.rotation.x = -Math.PI / 2;
-    plane.position.y = -1;
+    plane.position.y = -2;
+    plane.receiveShadow = true;
     scene.add(plane);
     
     const vertices = plane.geometry.attributes.position.array;
     const originalVertices = Float32Array.from(vertices);
     
     // Lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.2);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.1);
     scene.add(ambientLight);
 
-    const directionalLight = new THREE.DirectionalLight(new THREE.Color('hsl(var(--accent))').getHex(), 2);
-    directionalLight.position.set(1, 1, 1);
+    const directionalLight = new THREE.DirectionalLight(new THREE.Color('hsl(var(--accent))').getHex(), 3);
+    directionalLight.position.set(5, 5, -5);
+    directionalLight.castShadow = true;
+    directionalLight.shadow.mapSize.width = 1024;
+    directionalLight.shadow.mapSize.height = 1024;
+    directionalLight.shadow.camera.far = 50;
     scene.add(directionalLight);
 
-    const pointLight = new THREE.PointLight(new THREE.Color('hsl(var(--primary))').getHex(), 15, 50);
-    pointLight.position.set(-5, 5, -5);
+    const pointLight = new THREE.PointLight(new THREE.Color('hsl(var(--primary))').getHex(), 30, 80);
+    pointLight.position.set(0, 10, -10);
     scene.add(pointLight);
+
+    const hemisphereLight = new THREE.HemisphereLight(
+      new THREE.Color('hsl(var(--primary))').getHex(),
+      new THREE.Color('hsl(var(--background))').getHex(),
+      0.5
+    );
+    scene.add(hemisphereLight);
 
 
     // Animation
@@ -63,18 +77,18 @@ const ThreeBackground = () => {
       // Animate plane vertices
       for (let i = 0; i < vertices.length; i += 3) {
         const x = originalVertices[i];
-        const y = originalVertices[i+1];
-        const z = originalVertices[i+2];
+        const z = originalVertices[i+1];
 
-        const noise = (Math.sin(x * 0.2 + elapsedTime * 0.5) + Math.cos(z * 0.1 + elapsedTime * 0.3)) * 0.2;
+        const noise = (Math.sin(x * 0.1 + elapsedTime * 0.3) + Math.cos(z * 0.05 + elapsedTime * 0.2)) * 0.8;
         (vertices as any)[i+2] = originalVertices[i+2] + noise;
       }
       plane.geometry.attributes.position.needsUpdate = true;
+      plane.geometry.computeVertexNormals();
 
       // Move camera
-      camera.position.z -= 0.02;
-      if (camera.position.z < -10) {
-        camera.position.z = 2;
+      camera.position.z -= 0.03;
+      if (camera.position.z < -20) {
+        camera.position.z = 10;
       }
       
       requestAnimationFrame(animate);
