@@ -88,19 +88,11 @@
 @layer utilities {
   .animate-highway-lane-normal {
     animation: highway-scroll-normal 40s linear infinite;
-    top: 2rem;
   }
 
   .animate-highway-lane-reverse {
     animation: highway-scroll-reverse 50s linear infinite;
-    top: 8rem;
   }
-  
-  #partners .animate-highway-lane-normal:nth-child(3) {
-    animation-duration: 60s;
-    top: 14rem;
-  }
-
 
   @keyframes highway-scroll-normal {
     from { transform: translateX(0%); }

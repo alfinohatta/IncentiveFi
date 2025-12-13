@@ -2,19 +2,25 @@ import Section from "@/components/ui/section";
 import ThreeBackground from "../three-background";
 
 const partners = [
-    { name: "Protocol Labs", lane: 1, speed: "normal" },
-    { name: "EigenLayer", lane: 2, speed: "fast" },
-    { name: "Arbitrum", lane: 3, speed: "slow" },
-    { name: "Chainlink", lane: 1, speed: "fast" },
-    { name: "Optimism", lane: 2, speed: "normal" },
-    { name: "Pendle", lane: 3, speed: "fast" },
-    { name: "Ethena", lane: 1, speed: "slow" },
-    { name: "Sablier", lane: 2, speed: "fast" },
-    { name: "LlamaFolio", lane: 3, speed: "normal" },
-    { name: "Gauntlet", lane: 1, speed: "normal" },
-    { name: "ConsenSys", lane: 2, speed: "slow" },
-    { name: "Wintermute", lane: 3, speed: "fast" },
+    { name: "Protocol Labs" },
+    { name: "EigenLayer" },
+    { name: "Arbitrum" },
+    { name: "Chainlink" },
+    { name: "Optimism" },
+    { name: "Pendle" },
+    { name: "Ethena" },
+    { name: "Sablier" },
+    { name: "LlamaFolio" },
+    { name: "Gauntlet" },
+    { name: "ConsenSys" },
+    { name: "Wintermute" },
 ];
+
+const lanePartners = [
+    partners.slice(0, 4),
+    partners.slice(4, 8),
+    partners.slice(8, 12),
+]
 
 export default function Partners() {
   return (
@@ -30,17 +36,21 @@ export default function Partners() {
             Our protocol is not an island. We are a composable primitive, deeply integrated with the most trusted and innovative infrastructure in DeFi. This ensures maximum security, cross-chain interoperability, and access to the deepest liquidity networks.
         </p>
       </div>
-      <div className="relative z-10 mt-20 h-48 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-        <div className="absolute inset-0">
-          {[1, 2, 3].map((lane) => (
-            <div key={`lane-${lane}`} className={`absolute top-0 flex w-full animate-highway-lane-${lane % 2 === 0 ? 'reverse' : 'normal'}`}>
+      <div className="relative z-10 mt-20 h-64 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        <div className="absolute inset-0 flex flex-col gap-8">
+          {lanePartners.map((lane, laneIndex) => (
+            <div 
+              key={`lane-${laneIndex}`} 
+              className={`flex w-max animate-highway-lane-${laneIndex % 2 === 0 ? 'normal' : 'reverse'}`}
+              style={{ animationDuration: `${30 + laneIndex * 10}s` }}
+            >
               <div className="flex w-max flex-shrink-0 items-center gap-12 px-6">
-                {partners.filter(p => p.lane === lane).map((partner, index) => (
+                {lane.map((partner, index) => (
                     <PartnerLogo key={`${partner.name}-${index}`} name={partner.name} />
                 ))}
               </div>
               <div className="flex w-max flex-shrink-0 items-center gap-12 px-6">
-                {partners.filter(p => p.lane === lane).map((partner, index) => (
+                {lane.map((partner, index) => (
                     <PartnerLogo key={`duplicate-${partner.name}-${index}`} name={partner.name} />
                 ))}
               </div>
