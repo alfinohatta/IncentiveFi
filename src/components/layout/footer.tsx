@@ -1,76 +1,97 @@
-import { Facebook, Twitter, Linkedin } from "lucide-react";
+import { Facebook, Twitter, Linkedin, Instagram, Youtube } from "lucide-react";
 import Logo from "@/components/logo";
 import Link from "next/link";
+import { Separator } from "../ui/separator";
 
-const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Marketplace", href: "#marketplace" },
-  { name: "Pricing", href: "#pricing" },
-  { name: "Testimonials", href: "#testimonials" },
-  { name: "FAQ", href: "#faq" },
+const footerNav = [
+    {
+      title: "Product",
+      links: [
+        { name: "Marketplace", href: "#marketplace" },
+        { name: "Pricing", href: "#pricing" },
+        { name: "Features", href: "#services" },
+        { name: "Integrations", href: "#partners" },
+      ],
+    },
+    {
+      title: "Company",
+      links: [
+        { name: "About", href: "#about" },
+        { name: "Careers", href: "#careers" },
+        { name: "Events", href: "#events" },
+        { name: "Contact", href: "#contact" },
+      ],
+    },
+    {
+      title: "Resources",
+      links: [
+        { name: "FAQ", href: "#faq" },
+        { name: "Blog", href: "#" },
+        { name: "API Documentation", href: "#" },
+        { name: "Support", href: "#" },
+      ],
+    },
+    {
+      title: "Legal",
+      links: [
+        { name: "Terms of Service", href: "#" },
+        { name: "Privacy Policy", href: "#" },
+        { name: "Cookie Policy", href: "#" },
+      ],
+    },
 ];
+
+const socialLinks = [
+    { name: "Twitter", href: "#", icon: Twitter },
+    { name: "LinkedIn", href: "#", icon: Linkedin },
+    { name: "Facebook", href: "#", icon: Facebook },
+    { name: "Instagram", href: "#", icon: Instagram },
+    { name: "Youtube", href: "#", icon: Youtube },
+]
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary/50">
-      <div className="container py-12">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-          <div className="space-y-4">
+    <footer className="bg-gradient-to-t from-background to-secondary/20 border-t">
+      <div className="container py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-16">
+          <div className="md:col-span-4 lg:col-span-3 space-y-4">
             <Logo />
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground max-w-xs">
               The premier marketplace for DeFi claims, connecting you with a secondary market for DeFi assets.
             </p>
-            <div className="flex space-x-4">
-              <Link href="#" className="text-muted-foreground hover:text-foreground">
-                <Facebook size={20} />
-                <span className="sr-only">Facebook</span>
-              </Link>
-              <Link href="#" className="text-muted-foreground hover:text-foreground">
-                <Twitter size={20} />
-                <span className="sr-only">Twitter</span>
-              </Link>
-              <Link href="#" className="text-muted-foreground hover:text-foreground">
-                <Linkedin size={20} />
-                <span className="sr-only">LinkedIn</span>
-              </Link>
-            </div>
           </div>
-          <div className="md:col-span-2">
-            <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-              <div>
-                <h3 className="font-semibold">Quick Links</h3>
-                <ul className="mt-4 space-y-2">
-                  {navLinks.map((link) => (
-                    <li key={link.name}>
-                      <Link href={link.href} className="text-sm text-muted-foreground hover:text-foreground">
-                        {link.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="font-semibold">Company</h3>
-                <ul className="mt-4 space-y-2">
-                  <li><Link href="#careers" className="text-sm text-muted-foreground hover:text-foreground">Careers</Link></li>
-                  <li><Link href="#events" className="text-sm text-muted-foreground hover:text-foreground">Events</Link></li>
-                  <li><Link href="#contact" className="text-sm text-muted-foreground hover:text-foreground">Contact</Link></li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="font-semibold">Legal</h3>
-                <ul className="mt-4 space-y-2">
-                  <li><Link href="#" className="text-sm text-muted-foreground hover:text-foreground">Terms of Service</Link></li>
-                  <li><Link href="#" className="text-sm text-muted-foreground hover:text-foreground">Privacy Policy</Link></li>
-                </ul>
-              </div>
+          <div className="md:col-span-8 lg:col-span-9">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
+              {footerNav.map((section) => (
+                <div key={section.title}>
+                  <h3 className="font-semibold tracking-wide text-foreground">{section.title}</h3>
+                  <ul className="mt-4 space-y-3">
+                    {section.links.map((link) => (
+                      <li key={link.name}>
+                        <Link href={link.href} className="text-sm text-muted-foreground transition-colors hover:text-primary hover:underline underline-offset-4">
+                          {link.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         </div>
-        <div className="mt-8 border-t pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} IncentiveFi. All rights reserved.</p>
-          <p className="mt-2 text-xs">This website is for informational purposes only and does not constitute an offer to sell, a solicitation to buy, or a recommendation for any security, nor does it constitute an offer to provide investment-advisory or other services by IncentiveFi.</p>
+        <Separator className="my-12 bg-border/50" />
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <p className="text-sm text-muted-foreground order-2 md:order-1">
+                &copy; {new Date().getFullYear()} IncentiveFi. All rights reserved.
+            </p>
+            <div className="flex space-x-4 order-1 md:order-2">
+              {socialLinks.map((social) => (
+                <Link key={social.name} href={social.href} className="text-muted-foreground transition-colors hover:text-primary">
+                  <social.icon size={20} />
+                  <span className="sr-only">{social.name}</span>
+                </Link>
+              ))}
+            </div>
         </div>
       </div>
     </footer>
